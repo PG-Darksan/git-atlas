@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Git Visual Atlas — Gitコマンド可視化ガイド＆Pull Request作成の原則</title>
+  <meta
+    name="description"
+    content="Gitの4領域モデル・コミットグラフ・全32コマンドの動作原理を動くSVGシミュレーターで可視化解説。mergeとrebaseの違い、resetとrevertの安全な使い分け、Pull Request作成の8大原則・テンプレート・トラブル救出ガイドまで体系的に学べる技術サイト。"
+  />
+  <meta property="og:title" content="Git Visual Atlas — Gitコマンド可視化ガイド＆Pull Request作成の原則" />
+  <meta
+    property="og:description"
+    content="ボタンを押して動くコミットグラフと4領域シミュレーターでGitコマンドを直感理解。Pull Request作成の原則・セルフチェックリスト・緊急救出ガイド付き。"
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pg-darksan.github.io/git-atlas/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">本文へスキップ</a>
+
+  <!-- ======================================================================
+       STICKY HEADER
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Git Visual Atlas トップへ">
+        <img class="brand-mark" src="./favicon.svg" width="34" height="34" alt="" />
+        <span class="brand-text">
+          <span class="brand-title">Git Visual Atlas</span>
+          <span class="brand-sub">Git可視化図鑑 ＆ PR作成の原則</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a class="nav-link" href="#zones">4領域の仕組み</a>
+        <a class="nav-link" href="#commands">コマンド図鑑</a>
+        <a class="nav-link" href="#compare-labs">徹底比較ラボ</a>
+        <a class="nav-link" href="#pr-principles">PR作成の原則</a>
+        <a class="nav-link" href="#rescue">トラブル救出</a>
+        <a class="nav-link" href="#quiz">理解度テスト</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-counter" href="#visitor-counter" title="来客数カウンターへ移動">
+          <span class="header-counter-label">来客数</span>
+          <span class="header-counter-value" id="header-visitor-count">---</span>
+        </a>
+        <button type="button" class="icon-btn" id="search-open-btn" aria-label="サイト内検索を開く">
+          <span>検索</span>
+          <span class="kbd-hint">⌘K</span>
+        </button>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="カラーテーマ切替">
+          <span id="theme-icon" aria-hidden="true">☾</span>
+          <span id="theme-label">ダーク</span>
+        </button>
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="メニューを開く"
+        >
+          メニュー
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <div class="container mobile-drawer-grid">
+        <a class="nav-link" href="#zones">01. 4領域シミュレーター</a>
+        <a class="nav-link" href="#commands">02. 全32コマンド図鑑</a>
+        <a class="nav-link" href="#compare-labs">03. 徹底比較ラボ</a>
+        <a class="nav-link" href="#pr-principles">04. PR作成の原則</a>
+        <a class="nav-link" href="#rescue">05. 緊急トラブル救出</a>
+        <a class="nav-link" href="#quiz">06. 理解度テスト</a>
+        <a class="nav-link" href="#visitor-counter">来客数カウンター</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ====================================================================
+         HERO SECTION + LIVE GIT GRAPH SANDBOX
+         ==================================================================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-kicker">INTERACTIVE GIT VISUALIZATION · TEAM PR PLAYBOOK</p>
+          <h1 class="hero-title">Gitコマンドの裏側を、グラフと領域で見て理解する。</h1>
+          <p class="hero-lead">
+            「なんとなく暗記」から卒業しよう。Working Tree・Staging・Local・Remote の4領域のデータ移動、
+            <code>merge</code> と <code>rebase</code> や <code>reset</code> と <code>revert</code> の決定的な違い、
+            そしてチーム開発で信頼される <strong>Pull Request 作成の原則</strong> までを、動くSVG図解で体感できます。
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#zones">4領域シミュレーターを動かす</a>
+            <a class="btn btn-secondary" href="#pr-principles">PR作成の8大原則を読む</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div>
+              <span class="hero-metric-num">32 コマンド</span>
+              <span class="hero-metric-label">専用SVG図解＆実務例</span>
+            </div>
+            <div>
+              <span class="hero-metric-num">4 種の実験室</span>
+              <span class="hero-metric-label">操作して学ぶグラフ変化</span>
+            </div>
+            <div>
+              <span class="hero-metric-num">8 原則 + 生成</span>
+              <span class="hero-metric-label">PR作法＆テンプレ出力</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Interactive Commit Graph Sandbox -->
+        <div class="sandbox-card" aria-label="インタラクティブ Git コミットグラフ実験パネル">
+          <div class="sandbox-bar">
+            <div class="sandbox-bar-title">
+              <span>LIVE COMMIT GRAPH SANDBOX</span>
+            </div>
+            <span class="sandbox-head-pill" id="hero-head-pill">HEAD → main (c2)</span>
+          </div>
+
+          <div class="sandbox-stage" id="hero-graph-stage"></div>
+
+          <div class="sandbox-controls">
+            <button type="button" class="cmd-btn" id="hero-btn-commit">git commit</button>
+            <button type="button" class="cmd-btn is-teal" id="hero-btn-branch">git switch -c feat</button>
+            <button type="button" class="cmd-btn is-cobalt" id="hero-btn-switch">git switch 切替</button>
+            <button type="button" class="cmd-btn" id="hero-btn-merge">git merge feat</button>
+            <button type="button" class="cmd-btn is-teal" id="hero-btn-rebase">git rebase main</button>
+            <button type="button" class="cmd-btn" id="hero-btn-reset" style="margin-left:auto;">リセット</button>
+          </div>
+
+          <div class="sandbox-terminal">
+            <div class="term-cmd" id="hero-term-cmd">$ git log --graph --oneline</div>
+            <div class="term-note" id="hero-term-note">ボタンを押してコミットグラフを動かしてみましょう。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 01: 4-ZONE ARCHITECTURE & DATA FLOW SIMULATOR
+         ==================================================================== -->
+    <section class="chapter" id="zones">
+      <div class="container">
+        <header class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 01 · MENTAL MODEL</p>
+          <h2 class="chapter-title">Gitがわかる最大の鍵：「4つの領域」をデータがどう移動するか</h2>
+          <p class="chapter-desc">
+            Gitコマンドのほぼすべては「どの領域から、どの領域へ変更を移すか」の操作です。
+            下のシミュレーターで編集・add・commit・push、さらに「同僚がpush」後の <code>fetch</code> と <code>pull</code> の違いを動かして確かめましょう。
+          </p>
+        </header>
+
+        <div class="zone-sim-shell">
+          <div class="zone-sim-toolbar">
+            <div class="zone-action-groups">
+              <button type="button" class="cmd-btn" id="zone-btn-edit" data-zone-act="edit">1. ファイルを編集</button>
+              <button type="button" class="cmd-btn is-teal" id="zone-btn-add" data-zone-act="add">2. git add</button>
+              <button type="button" class="cmd-btn" id="zone-btn-commit" data-zone-act="commit">3. git commit</button>
+              <button type="button" class="cmd-btn is-cobalt" id="zone-btn-push" data-zone-act="push">4. git push</button>
+              <button type="button" class="cmd-btn is-cobalt" id="zone-btn-team" data-zone-act="team-push">同僚がpush</button>
+              <button type="button" class="cmd-btn is-cobalt" id="zone-btn-fetch" data-zone-act="fetch">git fetch</button>
+              <button type="button" class="cmd-btn is-teal" id="zone-btn-pull" data-zone-act="pull">git pull</button>
+              <button type="button" class="cmd-btn" id="zone-btn-unstage" data-zone-act="unstage">restore --staged</button>
+              <button type="button" class="cmd-btn" id="zone-btn-stash" data-zone-act="stash">git stash</button>
+              <button type="button" class="cmd-btn" id="zone-btn-stash-pop" data-zone-act="stash-pop">stash pop</button>
+            </div>
+            <button type="button" class="btn btn-secondary btn-xs" id="zone-btn-reset" data-zone-act="reset">初期化</button>
+          </div>
+
+          <div class="zone-board">
+            <div class="zone-col" id="zone-col-working">
+              <div class="zone-col-head">
+                <div>
+                  <h3 class="zone-name">Working Tree</h3>
+                  <span class="zone-sub">作業ディレクトリ（手元のファイル）</span>
+                </div>
+                <span class="zone-step-num">01</span>
+              </div>
+              <div class="zone-items" id="zone-working-items"></div>
+            </div>
+
+            <div class="zone-col" id="zone-col-staging">
+              <div class="zone-col-head">
+                <div>
+                  <h3 class="zone-name">Staging Area</h3>
+                  <span class="zone-sub">Index（次コミットの出荷台）</span>
+                </div>
+                <span class="zone-step-num">02</span>
+              </div>
+              <div class="zone-items" id="zone-staging-items"></div>
+            </div>
+
+            <div class="zone-col" id="zone-col-local">
+              <div class="zone-col-head">
+                <div>
+                  <h3 class="zone-name">Local Repository</h3>
+                  <span class="zone-sub">.git フォルダ（ローカル履歴）</span>
+                </div>
+                <span class="zone-step-num">03</span>
+              </div>
+              <div class="zone-items" id="zone-local-items"></div>
+            </div>
+
+            <div class="zone-col" id="zone-col-remote">
+              <div class="zone-col-head">
+                <div>
+                  <h3 class="zone-name">Remote Repository</h3>
+                  <span class="zone-sub">GitHub（チーム共有サーバー）</span>
+                </div>
+                <span class="zone-step-num">04</span>
+              </div>
+              <div class="zone-items" id="zone-remote-items"></div>
+            </div>
+          </div>
+
+          <div class="zone-stash-bar">
+            <div id="zone-stash-info"></div>
+            <span class="mono" style="font-size:0.74rem; color:var(--ink-muted);">ヒント: 「同僚がpush」のあとに git fetch と git pull を押し比べてみてください</span>
+          </div>
+
+          <div class="zone-narration">
+            <div>
+              <div class="zone-narration-cmd" id="zone-nar-cmd"></div>
+              <p class="zone-narration-desc" id="zone-nar-desc"></p>
+            </div>
+            <div id="zone-flow-diagram"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 02: VISUAL COMMAND ENCYCLOPEDIA (32 COMMANDS)
+         ==================================================================== -->
+    <section class="chapter chapter--tinted" id="commands">
+      <div class="container">
+        <header class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 02 · VISUAL COMMAND ENCYCLOPEDIA</p>
+          <h2 class="chapter-title">全32主要Gitコマンド可視化図鑑</h2>
+          <p class="chapter-desc">
+            日常開発から履歴整理・デバッグ・緊急復旧まで、実務で使う32コマンドを専用SVG図解つきで一覧化しました。
+            各カードをクリックすると、内部の仕組み・コピペできる実務コマンド例・よくある落とし穴が開きます。
+          </p>
+        </header>
+
+        <div class="catalog-toolbar">
+          <div class="chip-group" id="cmd-cat-bar" role="tablist" aria-label="コマンドカテゴリ切替"></div>
+          <div style="display:flex; align-items:center; gap:12px; flex:1; justify-content:flex-end; min-width:240px;">
+            <input
+              type="search"
+              class="search-input"
+              id="cmd-search-input"
+              placeholder="コマンド名や用途で絞り込み（例: rebase, 取り消し, stash）"
+              aria-label="コマンドを絞り込む"
+            />
+            <span class="mono" style="font-size:0.8rem; color:var(--ink-muted); white-space:nowrap;" id="cmd-count-label">32 / 32 コマンド</span>
+          </div>
+        </div>
+
+        <div class="cmd-grid" id="cmd-grid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 03: DEEP COMPARISON LABS
+         ==================================================================== -->
+    <section class="chapter" id="compare-labs">
+      <div class="container">
+        <header class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 03 · DEEP COMPARISON LABS</p>
+          <h2 class="chapter-title">つまずきやすい3大操作を、動かして徹底比較する</h2>
+          <p class="chapter-desc">
+            現場で最も混乱しやすい「統合方法の違い」「取り消しコマンドの違い」「コンフリクト解消」を、専用の比較ラボで視覚的に解剖します。
+          </p>
+        </header>
+
+        <div class="lab-tabs" role="tablist" aria-label="比較ラボ選択">
+          <button type="button" class="lab-tab-btn is-active" id="tab-lab-a" data-lab-tab="lab-a">Lab A: merge vs rebase vs squash</button>
+          <button type="button" class="lab-tab-btn" id="tab-lab-b" data-lab-tab="lab-b">Lab B: reset (soft/mixed/hard) vs revert</button>
+          <button type="button" class="lab-tab-btn" id="tab-lab-c" data-lab-tab="lab-c">Lab C: コンフリクト解決シミュレーター</button>
+        </div>
+
+        <!-- Lab A -->
+        <div class="lab-panel" data-lab-panel="lab-a">
+          <div class="chip-group" style="margin-bottom:18px;">
+            <button type="button" class="chip-btn is-active" data-laba-mode="before">0. 初期の分岐状態</button>
+            <button type="button" class="chip-btn" data-laba-mode="merge">1. git merge（3-way）</button>
+            <button type="button" class="chip-btn" data-laba-mode="rebase">2. git rebase（直線化）</button>
+            <button type="button" class="chip-btn" data-laba-mode="squash">3. git merge --squash（1PR=1コミット）</button>
+          </div>
+
+          <div class="compare-split">
+            <div>
+              <div class="svg-stage-box" id="lab-a-svg"></div>
+              <div class="code-block" style="margin-top:12px;">
+                <code id="lab-a-cmd"></code>
+              </div>
+              <p id="lab-a-desc" style="margin:8px 0 0; font-size:0.9rem; color:var(--ink-secondary);"></p>
+            </div>
+
+            <div>
+              <h3 style="margin:0 0 8px; font-family:var(--font-display); font-size:1.02rem;">使い分け早見表</h3>
+              <table class="compare-table">
+                <thead>
+                  <tr>
+                    <th>方式</th>
+                    <th>履歴の見た目</th>
+                    <th>ハッシュ書換</th>
+                    <th>おすすめの場面</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="mono" style="font-weight:700; color:var(--accent-main);">merge</td>
+                    <td>分岐と合流が残る</td>
+                    <td>なし（安全）</td>
+                    <td>複数人で共有するブランチや作業履歴を忠実に残したいとき</td>
+                  </tr>
+                  <tr>
+                    <td class="mono" style="font-weight:700; color:var(--accent-feat);">rebase</td>
+                    <td>完全な一直線</td>
+                    <td>あり（要注意）</td>
+                    <td>自分のPRブランチを最新 main に追従させ綺麗に保ちたいとき</td>
+                  </tr>
+                  <tr>
+                    <td class="mono" style="font-weight:700; color:var(--accent-head);">squash</td>
+                    <td>1 PR = 1 コミット</td>
+                    <td>元ブランチは破棄</td>
+                    <td>GitHub PR マージ時。WIPコミットを消し revert も容易に</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab B -->
+        <div class="lab-panel" data-lab-panel="lab-b" hidden>
+          <div class="chip-group" style="margin-bottom:18px;">
+            <button type="button" class="chip-btn is-active" data-labb-mode="soft">reset --soft</button>
+            <button type="button" class="chip-btn" data-labb-mode="mixed">reset --mixed</button>
+            <button type="button" class="chip-btn" data-labb-mode="hard">reset --hard</button>
+            <button type="button" class="chip-btn" data-labb-mode="revert">git revert（push後推奨）</button>
+          </div>
+
+          <div class="compare-split">
+            <div>
+              <div class="svg-stage-box" id="lab-b-svg"></div>
+              <div class="code-block" style="margin-top:12px;">
+                <code id="lab-b-cmd"></code>
+              </div>
+              <p id="lab-b-desc" style="margin:8px 0 0; font-size:0.9rem; color:var(--ink-secondary);"></p>
+            </div>
+
+            <div>
+              <h3 style="margin:0 0 8px; font-family:var(--font-display); font-size:1.02rem;">迷わない判断フロー</h3>
+              <table class="compare-table">
+                <thead>
+                  <tr>
+                    <th>状況</th>
+                    <th>選ぶコマンド</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>すでに <strong>push 済み</strong> の共有ブランチから変更を取り消したい</td>
+                    <td class="mono" style="font-weight:700; color:var(--accent-ok);">git revert &lt;hash&gt;</td>
+                  </tr>
+                  <tr>
+                    <td>push 前。コミットだけやり直したい（add済み保持）</td>
+                    <td class="mono" style="font-weight:700; color:var(--accent-head);">git reset --soft HEAD~1</td>
+                  </tr>
+                  <tr>
+                    <td>push 前。変更を分割して add し直したい</td>
+                    <td class="mono" style="font-weight:700; color:var(--accent-warn);">git reset --mixed HEAD~1</td>
+                  </tr>
+                  <tr>
+                    <td>ローカルの失敗実験をファイルごと全破棄したい</td>
+                    <td class="mono" style="font-weight:700; color:var(--accent-danger);">git reset --hard HEAD~1</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab C -->
+        <div class="lab-panel" data-lab-panel="lab-c" hidden>
+          <div class="chip-group" style="margin-bottom:16px;">
+            <button type="button" class="chip-btn is-active" data-conflict-pick="unresolved">コンフリクト発生中</button>
+            <button type="button" class="chip-btn" data-conflict-pick="head">HEAD（main）のみ採用</button>
+            <button type="button" class="chip-btn" data-conflict-pick="incoming">Incoming（feat）のみ採用</button>
+            <button type="button" class="chip-btn" data-conflict-pick="both">両方の意図を統合（推奨）</button>
+          </div>
+
+          <div class="compare-split">
+            <div class="conflict-editor">
+              <div class="conflict-editor-head">
+                <span>src/pricing.js</span>
+                <span style="color:#94a3b8;">CONFLICT RESOLVER DEMO</span>
+              </div>
+              <div id="conflict-code-view" style="padding:10px 0;"></div>
+            </div>
+
+            <div>
+              <h3 style="margin:0 0 8px; font-family:var(--font-display); font-size:1.02rem;">コンフリクト解決の3ステップ</h3>
+              <p id="conflict-status-text" style="margin:0 0 12px; font-size:0.9rem; color:var(--ink-secondary);"></p>
+              <div class="code-block">
+                <code id="conflict-next-cmd"></code>
+              </div>
+              <ol style="margin:14px 0 0; padding-left:20px; font-size:0.86rem; color:var(--ink-secondary);">
+                <li style="margin-bottom:5px;"><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code> から <code>=======</code> が現在のブランチ、<code>=======</code> から <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> が取り込むブランチの変更。</li>
+                <li style="margin-bottom:5px;">単なる二択ではなく「両方の仕様を活かして統合」が必要なケースが多いので、相手側のPRや <code>git log</code> で意図を確認する。</li>
+                <li>マーカー行をすべて消してテスト通過を確認したら <code>git add</code> → <code>git commit</code>（rebase中なら <code>git rebase --continue</code>）。</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPONSOR BANNER 1: Mid-Page Native Ad for hisator-notebook.com
+         ==================================================================== -->
+    <aside class="sponsor-section" aria-label="スポンサー広告：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-card">
+          <img
+            class="sponsor-logo"
+            src="./assets/hisator-logo.png"
+            width="68"
+            height="68"
+            alt="HisatorNotebook アプリアイコン"
+            decoding="async"
+          />
+          <div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="sponsor-pr-badge">PR · 広告</span>
+              <span style="font-size:0.78rem; color:var(--ink-muted);">Windows / Android 対応 · 30言語 · オールインワンAIワークスペース</span>
+            </div>
+            <h2>Gitの設計メモ・障害対応ログ・AI開発を1画面に集約 — HisatorNotebook</h2>
+            <p>
+              マインドマップ・自由ノート・PDF書き込み・Markdown/Office編集・広告なし動画学習を1つに統合。
+              さらに ChatGPT / Gemini / Claude に加え、<strong>Claude Code・Codex CLI・Antigravity CLI</strong> の統合ランチャーや2×2の4画面分割まで備えた開発者のための次世代ノートアプリです。
+            </p>
+            <div class="sponsor-features">
+              <span class="sponsor-pill">階層マインドマップ＆全体ミニマップ</span>
+              <span class="sponsor-pill">3大AI ＆ 3大 AI CLI 統合ランチャー</span>
+              <span class="sponsor-pill">4画面分割ワークスペース</span>
+              <span class="sponsor-pill">317資格試験対策＆性能ベンチマーク比較</span>
+            </div>
+          </div>
+          <div class="sponsor-cta-col">
+            <a
+              class="btn btn-primary"
+              id="ad-mid-cta"
+              href="https://hisator-notebook.com/"
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+            >
+              公式サイトを見る ↗
+            </a>
+            <span class="sponsor-url-caption">hisator-notebook.com</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ====================================================================
+         CHAPTER 04: PULL REQUEST PRINCIPLES & PRACTICAL WORKBENCH
+         ==================================================================== -->
+    <section class="chapter chapter--tinted" id="pr-principles">
+      <div class="container">
+        <header class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 04 · PULL REQUEST CRAFT</p>
+          <h2 class="chapter-title">チームから信頼される Pull Request (PR) 作成の原則</h2>
+          <p class="chapter-desc">
+            Gitコマンドを使いこなす最終目的は、チーム全員が安全・高速にコードを進化させること。
+            Pull Request は単なる「マージ申請」ではなく、レビュアーとの設計対話の場です。本質的な8大原則とすぐ使える実践ツールをまとめました。
+          </p>
+        </header>
+
+        <!-- Visual Insight: PR Size vs Review Effectiveness -->
+        <div class="pr-metrics-banner">
+          <div>
+            <p class="chapter-eyebrow" style="margin-bottom:4px;">DATA-DRIVEN INSIGHT</p>
+            <h3 style="margin:0 0 10px; font-family:var(--font-display); font-size:1.3rem;">なぜ「小さなPR」が品質も開発スピードも同時に上げるのか</h3>
+            <p style="margin:0 0 12px; font-size:0.9rem; color:var(--ink-secondary);">
+              コードレビューに関する大規模調査（SmartBear / Cisco ほか）では、1回のレビュー差分が <strong>200〜400行を超えるとバグ発見率が急激に低下する</strong> ことが示されています。
+              1,000行のPRを1本出すより、250行のPRを4本に分割する方が、レビュー待ち時間が減り、コンフリクトも最小化され、万一の障害時もピンポイントで <code>git revert</code> できます。
+            </p>
+            <div class="chip-group">
+              <span class="safety-pill safety-safe">目標サイズ: ~200–400行</span>
+              <span class="safety-pill safety-safe">1 PR = 1 目的</span>
+              <span class="safety-pill safety-caution">巨大変更は段階分割 / Feature Flag</span>
+            </div>
+          </div>
+          <div class="svg-stage-box" id="pr-size-chart"></div>
+        </div>
+
+        <!-- 8 Core Principles with Bad / Good Contrast -->
+        <h3 class="section-subhead">PR作成の8大原則（Bad / Good 対比）</h3>
+        <div class="pr-principles-grid" id="pr-principles-grid"></div>
+
+        <!-- Interactive PR Workbench: Template Builder + Self-Review Checklist -->
+        <h3 class="section-subhead">実戦でそのまま使える：PRテンプレート生成 ＆ 提出前セルフチェック</h3>
+        <div class="pr-workbench">
+          <div class="workbench-card">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+              <h4 style="margin:0; font-family:var(--font-display); font-size:1.05rem;">Markdown PRテンプレートビルダー</h4>
+              <button type="button" class="btn btn-teal btn-xs" id="pr-template-copy">Markdownをコピー</button>
+            </div>
+            <div class="chip-group">
+              <button type="button" class="chip-btn is-active" data-pr-tpl="feature">機能追加 (feat)</button>
+              <button type="button" class="chip-btn" data-pr-tpl="bugfix">バグ修正 (fix)</button>
+              <button type="button" class="chip-btn" data-pr-tpl="refactor">リファクタリング</button>
+              <button type="button" class="chip-btn" data-pr-tpl="docs">ドキュメント</button>
+            </div>
+            <pre class="pr-template-pre" id="pr-template-output"></pre>
+          </div>
+
+          <div class="workbench-card">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+              <h4 style="margin:0; font-family:var(--font-display); font-size:1.05rem;">Review Request 前のセルフチェック</h4>
+              <button type="button" class="btn btn-secondary btn-xs" id="pr-checklist-reset">リセット</button>
+            </div>
+            <div class="mono" style="font-size:0.8rem; font-weight:700; margin-top:8px;" id="pr-checklist-status">0 / 8 確認済み (0%)</div>
+            <div class="checklist-progress">
+              <div class="checklist-progress-bar" id="pr-checklist-bar"></div>
+            </div>
+            <ul class="checklist-list" id="pr-checklist-list"></ul>
+          </div>
+        </div>
+
+        <!-- Conventional Commits & Conventional Comments -->
+        <h3 class="section-subhead">PRタイトル・コミット命名規則（Conventional Commits）</h3>
+        <div class="conv-grid" id="conv-commits-grid"></div>
+
+        <h3 class="section-subhead">レビューの心理的安全性を高めるコメント接頭辞（Conventional Comments）</h3>
+        <div class="workbench-card" style="padding:16px 20px;">
+          <table class="compare-table" style="margin-top:0;">
+            <thead>
+              <tr>
+                <th style="width:140px;">接頭辞</th>
+                <th style="width:130px;">温度感</th>
+                <th>意味と使いどころ</th>
+              </tr>
+            </thead>
+            <tbody id="review-prefix-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- 3 Major Branching Strategies -->
+        <h3 class="section-subhead">チーム規模別のブランチ運用戦略（視覚比較）</h3>
+        <div class="strategy-grid">
+          <article class="strategy-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h4 style="margin:0; font-family:var(--font-display);">GitHub Flow</h4>
+              <span class="safety-pill safety-safe">Web開発の定番</span>
+            </div>
+            <div class="cmd-diagram-box" id="strat-svg-github"></div>
+            <p style="margin:0; font-size:0.85rem; color:var(--ink-secondary);">
+              <code>main</code> を常にデプロイ可能に保ち、作業ごとに短い feature ブランチを切って PR → レビュー → マージ＆即デプロイする最もシンプルで高速な運用。
+            </p>
+          </article>
+
+          <article class="strategy-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h4 style="margin:0; font-family:var(--font-display);">Git Flow</h4>
+              <span class="safety-pill safety-caution">計画リリース向け</span>
+            </div>
+            <div class="cmd-diagram-box" id="strat-svg-gitflow"></div>
+            <p style="margin:0; font-size:0.85rem; color:var(--ink-secondary);">
+              <code>main</code>・<code>develop</code>・<code>release</code>・<code>hotfix</code> を明確に分ける厳格モデル。モバイルアプリ審査や複数バージョン保守が必要な製品向け。
+            </p>
+          </article>
+
+          <article class="strategy-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h4 style="margin:0; font-family:var(--font-display);">Trunk-Based Dev</h4>
+              <span class="safety-pill safety-safe">高頻度CI/CD向け</span>
+            </div>
+            <div class="cmd-diagram-box" id="strat-svg-trunk"></div>
+            <p style="margin:0; font-size:0.85rem; color:var(--ink-secondary);">
+              数時間〜1日以内の超短期ブランチと自動テスト・Feature Flagを組み合わせ、長期分岐によるマージ地獄を根本から防ぐモダン手法。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 05: EMERGENCY RESCUE WIZARD
+         ==================================================================== -->
+    <section class="chapter" id="rescue">
+      <div class="container">
+        <header class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 05 · EMERGENCY RECOVERY</p>
+          <h2 class="chapter-title">「やらかした！」緊急トラブル救出フロー</h2>
+          <p class="chapter-desc">
+            Gitは一度コミットしたデータをすぐには消しません。焦って闇雲にコマンドを打つ前に、左から自分の状況を選んで安全な復旧手順を確認しましょう。
+          </p>
+        </header>
+
+        <div class="rescue-layout">
+          <div class="rescue-menu" id="rescue-menu" role="tablist" aria-label="トラブル状況選択"></div>
+          <div class="rescue-detail" id="rescue-detail" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 06: INTERACTIVE QUIZ
+         ==================================================================== -->
+    <section class="chapter chapter--tinted" id="quiz">
+      <div class="container">
+        <header class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 06 · PRACTICE CHECK</p>
+          <h2 class="chapter-title">Gitコマンド ＆ PR原則 実践理解度テスト（全12問）</h2>
+          <p class="chapter-desc">
+            学んだ知識が実務で即座に引き出せるか確認しましょう。全問に詳細な仕組み解説がついています。
+          </p>
+        </header>
+
+        <div class="quiz-box">
+          <div class="quiz-top">
+            <div class="chip-group">
+              <button type="button" class="chip-btn is-active" data-quiz-cat="all">すべて (12問)</button>
+              <button type="button" class="chip-btn" data-quiz-cat="basics">Git基礎</button>
+              <button type="button" class="chip-btn" data-quiz-cat="branch">ブランチ・履歴</button>
+              <button type="button" class="chip-btn" data-quiz-cat="undo">トラブル救出</button>
+              <button type="button" class="chip-btn" data-quiz-cat="pr">PR作成の原則</button>
+            </div>
+            <div class="mono" style="display:flex; gap:14px; font-size:0.84rem; font-weight:700;">
+              <span id="quiz-counter">問題 1 / 12</span>
+              <span style="color:var(--accent-main);" id="quiz-score">正解 0 問</span>
+            </div>
+          </div>
+
+          <div class="quiz-progress-track">
+            <div class="quiz-progress-fill" id="quiz-progress-fill" style="width:0%;"></div>
+          </div>
+
+          <div id="quiz-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPONSOR BANNER 2: Pre-Footer Compact Ad for hisator-notebook.com
+         ==================================================================== -->
+    <aside class="sponsor-section" aria-label="スポンサー案内：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-compact">
+          <div class="sponsor-compact-left">
+            <img
+              class="sponsor-compact-logo"
+              src="./assets/hisator-logo.png"
+              width="50"
+              height="50"
+              alt="HisatorNotebook"
+              decoding="async"
+            />
+            <div>
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:2px;">
+                <span class="sponsor-pr-badge">PR · 広告</span>
+                <span style="font-size:0.75rem; color:var(--ink-muted);">Windows / Android · マップもノートも動画もAIも1つに</span>
+              </div>
+              <h3>日々の開発メモやPR設計図を、直感的なマインドマップで整理しませんか？ — HisatorNotebook</h3>
+              <p>PDF書き込み・Markdown編集・広告なし動画学習・3大AI＆AI CLI統合ランチャー搭載。無料で始められます。</p>
+            </div>
+          </div>
+          <a
+            class="btn btn-primary btn-sm"
+            id="ad-bottom-cta"
+            href="https://hisator-notebook.com/"
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+          >
+            hisator-notebook.com へ ↗
+          </a>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ======================================================================
+       SITE FOOTER + REAL-TIME VISITOR COUNTER
+       ====================================================================== -->
+  <footer class="site-footer" id="visitor-counter">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="#top">
+            <img class="brand-mark" src="./favicon.svg" width="32" height="32" alt="" />
+            <span class="brand-text">
+              <span class="brand-title">Git Visual Atlas</span>
+              <span class="brand-sub">Git可視化図鑑 ＆ PR作成の原則</span>
+            </span>
+          </a>
+          <p>
+            Gitの4領域モデル・コミットグラフ・全32コマンドの動作原理から、チーム開発を円滑にする Pull Request 作成の8大原則、
+            テンプレート生成、緊急トラブル救出手順までをインタラクティブな図解で学べるオープン技術リファレンスです。
+          </p>
+        </div>
+
+        <!-- Real-Time Visitor Counter Card -->
+        <div class="visitor-counter-card" aria-label="来客数カウンター">
+          <div class="vc-header">
+            <h2 class="vc-title">来客数カウンター (Visitor Counter)</h2>
+            <span class="vc-status">
+              <span class="vc-dot" id="vc-status-dot" aria-hidden="true"></span>
+              <span id="vc-status-note">集計中...</span>
+            </span>
+          </div>
+          <div class="vc-stats-grid">
+            <div class="vc-stat">
+              <span class="vc-stat-label">累計来客数</span>
+              <span class="vc-stat-num" id="footer-visitor-count">---</span>
+              <span class="vc-stat-sub">TOTAL VISITORS</span>
+            </div>
+            <div class="vc-stat">
+              <span class="vc-stat-label">本日の来客数</span>
+              <span class="vc-stat-num" id="footer-today-count">---</span>
+              <span class="vc-stat-sub" id="vc-today-date">JST TODAY</span>
+            </div>
+            <div class="vc-stat">
+              <span class="vc-stat-label">あなたの訪問</span>
+              <span class="vc-stat-num" id="personal-visit-count">1</span>
+              <span class="vc-stat-sub">YOUR VISITS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Git Visual Atlas — Published on GitHub Pages</span>
+        <div class="footer-links">
+          <a href="https://hisator-notebook.com/" target="_blank" rel="sponsored noopener noreferrer">
+            <span>HisatorNotebook</span>
+            <span class="sponsor-pr-badge" style="font-size:0.62rem; padding:1px 5px;">広告</span>
+          </a>
+          <a href="https://github.com/PG-Darksan/git-atlas" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="#top">ページ先頭へ ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       COMMAND DETAIL MODAL
+       ====================================================================== -->
+  <div class="modal-backdrop" id="cmd-modal-backdrop" hidden>
+    <div class="detail-modal" role="dialog" aria-modal="true" aria-label="Gitコマンド詳細解説" id="cmd-modal-body"></div>
+  </div>
+
+  <!-- ======================================================================
+       GLOBAL SEARCH MODAL (Cmd+K / Ctrl+K)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="search-backdrop" hidden>
+    <div class="search-modal" role="dialog" aria-modal="true" aria-label="サイト内検索">
+      <div class="search-modal-head">
+        <input
+          type="search"
+          class="search-modal-input"
+          id="global-search-input"
+          placeholder="コマンド・PR原則・トラブル救出を検索（例: rebase, revert, Draft PR, reflog）..."
+        />
+        <button type="button" class="btn btn-secondary btn-xs" id="search-close-btn">ESC</button>
+      </div>
+      <div class="search-results" id="global-search-results"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="app-toast" role="status" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./visualizer.js"></script>
+  <script src="./counter.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
