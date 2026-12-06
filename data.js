@@ -130,7 +130,7 @@ window.GIT_ATLAS_DATA = {
       categoryLabel: "ブランチ・統合",
       safety: "safe",
       safetyLabel: "安全",
-      summary: "ブランチの一覧表示、新規作成、名前変更、削除を行う。ブランチの実体はコミットへの軽量ポインタ",
+      summary: "ブランチの一覧表示・新規作成・名前変更・削除。ブランチの実体はコミットへの軽量ポインタ",
       diagramType: "branch",
       affects: "Local Repo (refs/heads)",
       rewritesHistory: false,
@@ -195,7 +195,7 @@ window.GIT_ATLAS_DATA = {
       affects: "Staging Area（コミットは手動実行）",
       rewritesHistory: false,
       examples: `# feature の細かい試行錯誤を1コミットに圧縮\ngit switch main\ngit merge --squash feat/payment\ngit commit -m "feat: 決済フローを実装 (#42)"`,
-      howItWorks: "対象ブランチの最終差分だけを Staging Area に適用する。マージコミットを作らないため、main には「1 PR = 1 コミット」の美しい直線履歴が残る",
+      howItWorks: "対象ブランチの最終差分だけを Staging Area に適用する。マージコミットを作らないため、main には「1 PR = 1 コミット」の直線の履歴が残る",
       pitfall: "squash 後に元の feature ブランチをそのまま使い続けると二重適用によるコンフリクトが起きる。マージ完了後は元ブランチを削除する"
     },
     {
@@ -220,13 +220,13 @@ window.GIT_ATLAS_DATA = {
       categoryLabel: "ブランチ・統合",
       safety: "caution",
       safetyLabel: "注意（履歴書換）",
-      summary: "対話モードで複数コミットの統合（squash / fixup）、並び替え、メッセージ修正、削除を行う",
+      summary: "対話モードで複数コミットの統合（squash / fixup）、並び替え、メッセージ修正、削除をする",
       diagramType: "rebase-i",
       affects: "Local Repo（履歴クリーンアップ）",
       rewritesHistory: true,
       examples: `# 直近3コミットを整理する\ngit rebase -i HEAD~3\n# エディタ内で pick / squash / fixup / reword / drop を指定`,
       howItWorks: "対象範囲のコミット一覧がエディタで開き、WIPコミットを fixup で直前に吸収するなど、レビュアーが読みやすい論理単位の履歴へ編集できる",
-      pitfall: "途中で想定外のコンフリクトや誤操作をしても git rebase --abort を実行すれば開始前の状態へ完全に元通り戻せる"
+      pitfall: "途中で想定外のコンフリクトや誤操作があっても、git rebase --abort で開始前の状態に戻せる"
     },
     {
       id: "cherry-pick",
@@ -318,7 +318,7 @@ window.GIT_ATLAS_DATA = {
       rewritesHistory: true,
       examples: `# 自分の作業ブランチを rebase した後の安全な更新\ngit push --force-with-lease origin feat/refactor-api`,
       howItWorks: "ローカルが把握している origin/<branch> のコミットと、実際のリモート先端が一致する場合のみ上書きを許可する。誰かが先にpushしていれば自動拒否される",
-      pitfall: "素の git push --force (-f) は他人の変更を無条件に消し去る危険コマンド。強制更新が必要な場面でも必ず --force-with-lease を使い、main では絶対禁止にする"
+      pitfall: "素の git push --force (-f) は他人の変更を無条件に消す。強制更新が必要な場面でも --force-with-lease を使い、main では禁止する"
     },
 
     /* ---------- 取り消し・救出 (undo) ---------- */
@@ -457,7 +457,7 @@ window.GIT_ATLAS_DATA = {
       rewritesHistory: false,
       examples: `# 10行目〜40行目の来歴を確認（空白変更を無視）\ngit blame -w -L 10,40 src/pricing.js\n# 見つかったハッシュから当時のPRや理由を確認\ngit show <hash>`,
       howItWorks: "対象ファイルの全行を過去コミットまで遡り、最後にその行を変更したコミットハッシュと作成者を並べて表示する",
-      pitfall: "「誰を責めるか」ではなく「なぜこの実装になったか（歴史的経緯）」を知るためのツール。フォーマット一括変更を飛ばすには -w オプションが便利"
+      pitfall: "「誰を責めるか」ではなく「なぜこの実装になったか（経緯）」を知るためのツール。フォーマットの一括変更を飛ばすには -w を付ける"
     },
     {
       id: "bisect",
@@ -466,12 +466,12 @@ window.GIT_ATLAS_DATA = {
       categoryLabel: "調査・退避・タグ",
       safety: "safe",
       safetyLabel: "安全（二分探索）",
-      summary: "バグが混入した最初のコミットを「二分探索（Binary Search）」で自動特定するデバッグの切り札",
+      summary: "バグが混入した最初のコミットを二分探索（Binary Search）で自動特定する",
       diagramType: "bisect",
       affects: "HEAD を一時移動（終了時 reset で復帰）",
       rewritesHistory: false,
       examples: `# 二分探索開始（今はNG、v1.2.0はOK）\ngit bisect start\ngit bisect bad HEAD\ngit bisect good v1.2.0\n# テストコマンドで完全自動化もできる！\ngit bisect run npm test\n# 終了して元のブランチに戻る\ngit bisect reset`,
-      howItWorks: "正常(good)と異常(bad)の中間コミットを自動でチェックアウトする。1,000コミットあってもわずか10回（log2(1000)）の確認で犯人コミットを突き止める",
+      howItWorks: "正常(good)と異常(bad)の中間コミットを自動でチェックアウトする。1,000コミットあっても約10回（log2(1000)）の確認で原因のコミットを突き止められる",
       pitfall: "調査が終わったら必ず git bisect reset を実行して detached HEAD 状態から元のブランチへ戻る"
     },
     {
@@ -553,7 +553,7 @@ window.GIT_ATLAS_DATA = {
     {
       num: "07",
       title: "レビューコメントは「コードをより良くする共同作業」と捉える",
-      desc: "指摘は作成者への批判ではなくプロダクト品質への投資。一方、指摘する側も「必須の修正(must)」なのか「好みの提案(nit)」なのか温度感を明示する（Conventional Comments）と心理的安全性が高まる",
+      desc: "指摘は作成者への批判ではなく品質への投資。指摘する側も「必須の修正(must)」か「好みの提案(nit)」かを明示する（Conventional Comments）と、受け取る側が判断しやすい",
       bad: "「ここ汚いので直して」と曖昧に指摘し、作成者も反発または意図不明のまま修正する",
       good: "「[suggestion] ここで早期リターンするとネストが減って読みやすくなりそう（例付き）」と理由・温度感を明確に伝える"
     },
@@ -706,12 +706,12 @@ window.GIT_ATLAS_DATA = {
         "通常の git push（またはPR経由）でリモートへ反映する"
       ],
       commands: `# 対象ハッシュを確認\ngit log --oneline -n 10\n\n# 打ち消しコミットを生成（履歴を壊さない）\ngit revert <commit-hash>\n\n# 通常の push で全員に安全に同期\ngit push origin main`,
-      warning: "push 済みの共有ブランチで git reset + git push --force を行うと、他のチームメンバー全員の履歴が壊れるため厳禁"
+      warning: "push 済みの共有ブランチで git reset + git push --force をすると、他のメンバー全員の履歴が壊れる。使わない"
     },
     {
       id: "hard-reset-panic",
       title: "git reset --hard で大事なコミットを消してしまった！",
-      subtitle: "パニック不要！一度コミットしていれば git reflog で救出できる",
+      subtitle: "一度コミットしていれば git reflog で救出できる",
       severity: "caution",
       severityLabel: "reflog で救出",
       situation: "誤って reset --hard やブランチ強制削除をしてしまい、コミットが見えなくなった",
@@ -749,7 +749,7 @@ window.GIT_ATLAS_DATA = {
         "git status で元のブランチに戻ったことを確認する"
       ],
       commands: `# マージを中止して元に戻す\ngit merge --abort\n\n# リベースを中止して元に戻す\ngit rebase --abort\n\n# チェリーピックを中止して元に戻す\ngit cherry-pick --abort`,
-      warning: "解決途中でパニックになって手動でファイルを上書きするより、一度 --abort して落ち着いてやり直す方が確実"
+      warning: "解決途中で手動でファイルを上書きするより、一度 --abort してやり直す方が確実"
     },
     {
       id: "leaked-secret",
@@ -764,7 +764,7 @@ window.GIT_ATLAS_DATA = {
         "git-filter-repo 等で履歴から対象ファイルを完全削除し、関係者へ連絡する"
       ],
       commands: `# 1. まず外部サービス側で該当キーを即座に Revoke / Rotate する！\n\n# 2. 今後の追跡から外す（ローカルファイル自体は残す）\ngit rm --cached .env\necho ".env" >> .gitignore\ngit commit -m "chore: .envをGit追跡から除外しgitignoreへ追加"\n\n# 3. 過去履歴からも完全消去する場合（git-filter-repo利用）\ngit filter-repo --path .env --invert-paths`,
-      warning: "コミット履歴から消しても、一度公開サーバーに到達した秘密鍵は漏洩済みとみなすのがセキュリティの絶対原則。必ずキー自体を失効させる"
+      warning: "コミット履歴から消しても、一度公開サーバーに届いた秘密鍵は漏洩済みとみなす。必ずキー自体を失効させる"
     }
   ],
 
@@ -773,7 +773,7 @@ window.GIT_ATLAS_DATA = {
     {
       cat: "basics",
       catLabel: "Git基礎",
-      q: "git fetch と git pull の本質的な違いとして正しいものはどれですか？",
+      q: "git fetch と git pull の本質的な違いとして正しいものは？",
       options: [
         "git fetch はリモート追跡ブランチ (origin/*) のみ更新し作業コードは変えないが、git pull は fetch + merge (または rebase) まで一気に実行する",
         "git fetch は新規ファイルだけを取得し、git pull は削除ファイルも含めて取得する",
@@ -799,7 +799,7 @@ window.GIT_ATLAS_DATA = {
     {
       cat: "branch",
       catLabel: "ブランチ・履歴",
-      q: "git rebase の「黄金律（Golden Rule）」としてチーム開発で厳守すべきルールはどれですか？",
+      q: "git rebase の「黄金律（Golden Rule）」としてチーム開発で守るべきルールは？",
       options: [
         "feature ブランチでは rebase を使わず必ず merge を使う",
         "すでにリモートへ push し他のメンバーと共有しているブランチ（main等）に対して rebase を行わない",
@@ -825,7 +825,7 @@ window.GIT_ATLAS_DATA = {
     {
       cat: "undo",
       catLabel: "トラブル救出",
-      q: "すでにリモート（main）へ push 済みで他のメンバーも取得しているコミットに重大なバグが見つかりました。最も安全な取り消し方法は？",
+      q: "すでにリモート（main）へ push 済みで、他のメンバーも取得しているコミットに重大なバグが見つかった。最も安全な取り消し方法は？",
       options: [
         "git reset --hard HEAD~1 の後に git push --force",
         "git revert <対象ハッシュ> で打ち消しコミットを新しく作って push する",
@@ -833,7 +833,7 @@ window.GIT_ATLAS_DATA = {
         "git branch -D main でブランチを作り直す"
       ],
       answer: 1,
-      explain: "公開済み履歴を改変せず、逆の変更を適用する新コミットを前進追加する git revert がチーム開発・本番運用の鉄則"
+      explain: "公開済みの履歴を改変せず、逆の変更を適用する新コミットを追加する git revert がチーム開発・本番運用の原則"
     },
     {
       cat: "undo",
@@ -877,7 +877,7 @@ window.GIT_ATLAS_DATA = {
     {
       cat: "pr",
       catLabel: "PR作成の原則",
-      q: "Pull Request のサイズ（変更行数）を小さく保つべき最大の理由はどれですか？",
+      q: "Pull Request のサイズ（変更行数）を小さく保つべき最大の理由は？",
       options: [
         "GitHub の仕様で500行以上のPRはマージできないから",
         "レビュアーの認知負荷が下がり、バグ発見率が上がってレビュー待ち時間も短縮されるから",
@@ -890,7 +890,7 @@ window.GIT_ATLAS_DATA = {
     {
       cat: "pr",
       catLabel: "PR作成の原則",
-      q: "PR本文（Description）に書く内容として、最も価値が高くレビュアーを助けるものはどれですか？",
+      q: "PR本文（Description）に書く内容として、最もレビュアーを助けるものは？",
       options: [
         "変更した全ファイル名と行番号の羅列だけ",
         "「なぜこの変更が必要か（Why）」「設計上の判断理由・捨てた代替案」「動作確認の証跡」",
