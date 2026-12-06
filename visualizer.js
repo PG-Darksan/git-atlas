@@ -54,7 +54,7 @@
         branches: { main: "c2" },
         head: "main",
         lastCmd: "$ git log --graph --oneline",
-        lastNote: "初期状態: main ブランチがコミット c2 を指しています。下のコマンドを押してグラフの変化を体験しましょう。"
+        lastNote: "初期状態: main ブランチがコミット c2 を指している。下のコマンドを押してグラフの変化を体験する"
       };
       render();
     }
@@ -83,8 +83,8 @@
 
     function doCommit() {
       if (state.commits.length >= 10) {
-        state.lastCmd = "$ # 表示上限に達しました — リセットして再試行できます";
-        state.lastNote = "グラフが見やすい範囲（10コミット）に達しました。「リセット」で最初から別の操作を試せます。";
+        state.lastCmd = "$ # 表示上限に達した — リセットして再試行できる";
+        state.lastNote = "グラフが見やすい範囲（10コミット）に達した。「リセット」で最初から別の操作を試せる";
         render();
         return;
       }
@@ -96,7 +96,7 @@
       state.commits.push({ id, label: id, parents: [parentId], lane, col, msg: state.head });
       state.branches[state.head] = id;
       state.lastCmd = `$ git commit -m "${state.head}: update (${id})"`;
-      state.lastNote = `新しいコミット ${id} が生成され、${state.head} と HEAD のポインタが1つ前進しました。`;
+      state.lastNote = `新しいコミット ${id} が生成され、${state.head} と HEAD のポインタが1つ前進した。`;
       render();
     }
 
@@ -111,7 +111,7 @@
       state.branches.feat = curId;
       state.head = "feat";
       state.lastCmd = "$ git switch -c feat";
-      state.lastNote = `現在のコミット ${curId} を起点に feat ブランチを作成し、HEAD を feat へ切り替えました。次に git commit を押すと分岐が生まれます！`;
+      state.lastNote = `現在のコミット ${curId} を起点に feat ブランチを作成し、HEAD を feat へ切り替えた。次に git commit を押すと分岐が生まれる`;
       render();
     }
 
@@ -119,7 +119,7 @@
       if (!state.branches.feat) return;
       state.head = state.head === "main" ? "feat" : "main";
       state.lastCmd = `$ git switch ${state.head}`;
-      state.lastNote = `HEAD の指す先を ${state.head} ブランチ（${state.branches[state.head]}）へ移動しました。`;
+      state.lastNote = `HEAD の指す先を ${state.head} ブランチ（${state.branches[state.head]}）へ移動した。`;
       render();
     }
 
@@ -140,7 +140,7 @@
         // Fast-Forward
         state.branches.main = featId;
         state.lastCmd = "$ git switch main && git merge feat  # Fast-forward!";
-        state.lastNote = `main が分岐後に進んでいなかったため、マージコミットを作らず main ポインタを ${featId} へ早送り（Fast-Forward）しました。`;
+        state.lastNote = `main が分岐後に進んでいなかったため、マージコミットを作らず main ポインタを ${featId} へ早送り（Fast-Forward）した。`;
       } else if (isAncestor(featId, mainId)) {
         state.lastCmd = "$ git merge feat  # Already up to date.";
         state.lastNote = "feat の変更はすでに main に含まれています。";
@@ -150,7 +150,7 @@
         state.commits.push({ id, label: id.toUpperCase(), parents: [mainId, featId], lane: 0, col, msg: "merge" });
         state.branches.main = id;
         state.lastCmd = "$ git switch main && git merge feat  # 3-way merge";
-        state.lastNote = `main (${mainId}) と feat (${featId}) の2つの親を持つマージコミット ${id.toUpperCase()} を作成し、分岐を統合しました。`;
+        state.lastNote = `main (${mainId}) と feat (${featId}) の2つの親を持つマージコミット ${id.toUpperCase()} を作成し、分岐を統合した。`;
       }
       render();
     }
@@ -160,8 +160,8 @@
       const mainId = state.branches.main;
       const featId = state.branches.feat;
       if (isAncestor(mainId, featId) || mainId === featId) {
-        state.lastCmd = "$ git rebase main  # feat はすでに最新 main の上にあります";
-        state.lastNote = "すでに main の先端から真っ直ぐ伸びているため、付け替えは不要です。main にコミットを1つ追加してから試すと変化がよく見えます！";
+        state.lastCmd = "$ git rebase main  # feat はすでに最新 main の上にある";
+        state.lastNote = "すでに main の先端から真っ直ぐ伸びているため、付け替えは不要。main にコミットを1つ追加してから試すと変化が見やすい";
         render();
         return;
       }
@@ -196,7 +196,7 @@
       });
       state.branches.feat = parentId;
       state.lastCmd = "$ git switch feat && git rebase main";
-      state.lastNote = `feat の変更を新しいハッシュ（${replayedLabels.join(" → ")}）として最新 main (${mainId}) の先端へ付け直しました（点線が元の旧コミット）。`;
+      state.lastNote = `feat の変更を新しいハッシュ（${replayedLabels.join(" → ")}）として最新 main (${mainId}) の先端へ付け直した（点線が元の旧コミット）。`;
       render();
     }
 
@@ -335,7 +335,7 @@
         activeFlow: "idle",
         pulsedZones: [],
         cmd: "$ git status  # nothing to commit, working tree clean",
-        desc: "すべての領域が c2 で同期されたクリーンな状態です。「1. ファイルを編集」から順に押して、データが4領域を移動する流れを確認しましょう。"
+        desc: "すべての領域が c2 で同期されたクリーンな状態。「1. ファイルを編集」から順に押して、データが4領域を移動する流れを確認"
       };
       render();
     }
@@ -353,7 +353,7 @@
       } else if (type === "add") {
         if (!z.working.length) {
           z.cmd = "$ git add .  # 変更されたファイルがありません";
-          z.desc = "まず「ファイルを編集」を押して Working Tree に変更を作ってみましょう。";
+          z.desc = "まず「ファイルを編集」を押して Working Tree に変更を作る";
         } else {
           const moved = z.working.splice(0);
           moved.forEach((f) => {
@@ -362,12 +362,12 @@
           z.activeFlow = "add";
           z.pulsedZones = ["working", "staging"];
           z.cmd = `$ git add ${moved.join(" ")}`;
-          z.desc = `変更ファイル（${moved.join(", ")}）が Staging Area（Index）へ移動しました。次のコミットに含める変更の「出荷準備」が完了した状態です。`;
+          z.desc = `変更ファイル（${moved.join(", ")}）が Staging Area（Index）へ移動した。次のコミットに含める変更の「出荷準備」が完了した状態。`;
         }
       } else if (type === "commit") {
         if (!z.staging.length) {
           z.cmd = "$ git commit  # ステージされた変更がありません";
-          z.desc = "git commit は Staging Area の中身だけを記録します。先に git add でステージへ載せましょう。";
+          z.desc = "git commit は Staging Area の中身だけを記録します。先に git add でステージへ載せる";
         } else {
           z.commitNum++;
           const files = z.staging.splice(0);
@@ -385,10 +385,10 @@
           z.activeFlow = "reject";
           z.pulsedZones = ["local", "remote"];
           z.cmd = "$ git push origin main  # ! [rejected] non-fast-forward";
-          z.desc = "リモート側にあなたのローカルにない新コミットがあるため拒否されました！先に git fetch または git pull でリモートの更新を取り込みましょう。";
+          z.desc = "リモート側にあなたのローカルにない新コミットがあるため拒否された。先に git fetch または git pull でリモートの更新を取り込む";
         } else if (!diff.length) {
           z.cmd = "$ git push origin main  # Everything up-to-date";
-          z.desc = "ローカルとリモートはすでに最新で一致しています。";
+          z.desc = "ローカルとリモートはすでに最新で一致している。";
         } else {
           z.remote = [...z.local];
           z.originTrack = z.local[0].split(":")[0];
@@ -404,14 +404,14 @@
         z.activeFlow = "team";
         z.pulsedZones = ["remote"];
         z.cmd = `$ # チームメンバーが GitHub へ ${id} をマージ`;
-        z.desc = `Remote Repository が ${id} へ進みました。あなたのローカルはまだ知りません。「git fetch」と「git pull」の違いをここで試してみましょう！`;
+        z.desc = `Remote Repository が ${id} へ進んだ。ローカルはまだ知らない。「git fetch」と「git pull」の違いをここで試す`;
       } else if (type === "fetch") {
         const remoteHead = z.remote[0].split(":")[0];
         z.originTrack = remoteHead;
         z.activeFlow = "fetch";
         z.pulsedZones = ["remote", "local"];
         z.cmd = "$ git fetch origin";
-        z.desc = `リモート追跡ポインタ origin/main だけが ${remoteHead} へ更新されました。あなたのローカルブランチや編集中の Working Tree は一切変更されない安全な確認操作です。`;
+        z.desc = `リモート追跡ポインタ origin/main だけが ${remoteHead} へ更新された。ローカルブランチや編集中の Working Tree は変更されない安全な確認操作。`;
       } else if (type === "pull") {
         const remoteOnly = z.remote.filter((c) => !z.local.includes(c));
         if (!remoteOnly.length) {
@@ -423,7 +423,7 @@
           z.activeFlow = "pull";
           z.pulsedZones = ["remote", "local", "working"];
           z.cmd = "$ git pull origin main  # (fetch + merge)";
-          z.desc = `リモートの更新（${remoteOnly.length}件）を取得（fetch）し、ローカル履歴と Working Tree へ一気に統合（merge）しました。`;
+          z.desc = `リモートの更新（${remoteOnly.length}件）を取得（fetch）し、ローカル履歴と Working Tree へ一気に統合（merge）した。`;
         }
       } else if (type === "unstage") {
         if (!z.staging.length) {
@@ -437,12 +437,12 @@
           z.activeFlow = "unstage";
           z.pulsedZones = ["staging", "working"];
           z.cmd = `$ git restore --staged ${moved.join(" ")}`;
-          z.desc = `ステージ登録だけを取り消しました。編集したコード（${moved.join(", ")}）は消えずに Working Tree に残っています。`;
+          z.desc = `ステージ登録だけを取り消した。編集したコード（${moved.join(", ")}）は消えずに Working Tree に残っている。`;
         }
       } else if (type === "stash") {
         if (!z.working.length && !z.staging.length) {
           z.cmd = "$ git stash  # No local changes to save";
-          z.desc = "退避する変更がありません。先にファイルを編集してみてください。";
+          z.desc = "退避する変更がありません。先にファイルを編集する";
         } else {
           const bundle = [...new Set([...z.working, ...z.staging])];
           z.stash.unshift(`stash@{0}: WIP (${bundle.join(", ")})`);
@@ -451,7 +451,7 @@
           z.activeFlow = "stash";
           z.pulsedZones = ["working"];
           z.cmd = '$ git stash push -u -m "WIP"';
-          z.desc = `作業中のファイル（${bundle.join(", ")}）を退避スタックへ一時保管し、Working Tree をクリーンな状態に戻しました。`;
+          z.desc = `作業中のファイル（${bundle.join(", ")}）を退避スタックへ一時保管し、Working Tree をクリーンな状態に戻した。`;
         }
       } else if (type === "stash-pop") {
         if (!z.stash.length) {
@@ -468,7 +468,7 @@
           z.activeFlow = "stash-pop";
           z.pulsedZones = ["working"];
           z.cmd = "$ git stash pop";
-          z.desc = "退避スタックの最上部を Working Tree に復元し、スタックから削除しました。作業をそのまま再開できます。";
+          z.desc = "退避スタックの最上部を Working Tree に復元し、スタックから削除した。作業をそのまま再開できる。";
         }
       } else if (type === "reset") {
         reset();
@@ -485,7 +485,7 @@
 
       colStaging.innerHTML = z.staging.length
         ? z.staging.map((f) => `<div class="zone-chip"><span>${f}</span><span class="zone-chip-badge badge-staged">Staged</span></div>`).join("")
-        : `<div class="zone-empty">ステージは空です</div>`;
+        : `<div class="zone-empty">ステージは空</div>`;
 
       colLocal.innerHTML = z.local
         .slice(0, 4)
@@ -852,7 +852,7 @@
     const labAModes = {
       before: {
         cmd: "# 初期状態: main が c3 へ進み、feat が f1 → f2 へ分岐している",
-        desc: "分岐元 c2 のあとに main と feat の両方が進んだ典型的なチーム開発の状態です。ここから3つの統合方式を切り替えてグラフ形状とハッシュの違いを見比べましょう。",
+        desc: "分岐元 c2 のあとに main と feat の両方が進んだ典型的なチーム開発の状態。ここから3つの統合方式を切り替えてグラフ形状とハッシュの違いを見比べる",
         svg: () => `
           <svg viewBox="0 0 560 185" role="img" aria-label="分岐状態">
             <line x1="56" y1="126" x2="276" y2="126" stroke="${C.main}" stroke-width="4"/>
@@ -868,7 +868,7 @@
       },
       merge: {
         cmd: "git switch main && git merge feat",
-        desc: "【3-way Merge】c3 と f2 の2つを親に持つマージコミット M を新しく作ります。既存のコミットハッシュを一切書き換えないため最も安全で、分岐して作業した歴史がそのまま残ります。",
+        desc: "【3-way Merge】c3 と f2 の2つを親に持つマージコミット M を新しく作る。既存のコミットハッシュを書き換えないため最も安全で、分岐して作業した歴史がそのまま残る",
         svg: () => `
           <svg viewBox="0 0 560 185" role="img" aria-label="Merge 実行後のグラフ">
             <line x1="56" y1="126" x2="464" y2="126" stroke="${C.main}" stroke-width="4"/>
@@ -885,7 +885,7 @@
       },
       rebase: {
         cmd: "git switch feat && git rebase main",
-        desc: "【Rebase】f1 と f2 の変更パッチを取り出し、最新 main (c3) の先頭へ新しいコミット f1' → f2' として付け直します。履歴が一直線で読みやすい反面、ハッシュが変わるため共有ブランチでは禁止です。",
+        desc: "【Rebase】f1 と f2 の変更パッチを取り出し、最新 main (c3) の先頭へ新しいコミット f1' → f2' として付け直す。履歴が一直線で読みやすい反面、ハッシュが変わるため共有ブランチでは禁止",
         svg: () => `
           <svg viewBox="0 0 560 185" role="img" aria-label="Rebase 実行後のグラフ">
             <line x1="56" y1="126" x2="276" y2="126" stroke="${C.main}" stroke-width="4"/>
@@ -904,7 +904,7 @@
       },
       squash: {
         cmd: "git switch main && git merge --squash feat && git commit",
-        desc: "【Squash Merge】feat の f1・f2 の最終差分をすべて1つの新コミット S に圧縮して main へ積みます。GitHub PR の「Squash and merge」と同じで、main が「1 PR = 1 コミット」の美しい直線履歴になります。",
+        desc: "【Squash Merge】feat の f1・f2 の最終差分をすべて1つの新コミット S に圧縮して main へ積む。GitHub PR の「Squash and merge」と同じで、main が「1 PR = 1 コミット」の直線履歴になる",
         svg: () => `
           <svg viewBox="0 0 560 185" role="img" aria-label="Squash Merge 実行後のグラフ">
             <line x1="56" y1="126" x2="430" y2="126" stroke="${C.main}" stroke-width="4"/>
@@ -949,7 +949,7 @@
         staging: "c3 の変更を保持（Staged）",
         working: "c3 の変更を保持",
         pushSafe: "× push前のローカル専用",
-        desc: "HEAD ポインタだけを1つ戻します。コードもステージ状態も完全に残るため、「コミットをまとめ直したい」「メッセージや追加ファイルをやり直したい」ときに最適です。",
+        desc: "HEAD ポインタだけを1つ戻す。コードもステージ状態も残るため、「コミットをまとめ直したい」「メッセージや追加ファイルをやり直したい」ときに最適",
         colors: [C.head, C.ok, C.ok]
       },
       mixed: {
@@ -958,7 +958,7 @@
         staging: "クリア（Unstaged）",
         working: "c3 の変更を保持（Modified）",
         pushSafe: "× push前のローカル専用",
-        desc: "HEAD を戻し、ステージングだけ解除します。書いたコードは Working Tree に残るので、「1つのコミットを2つに分割して add し直したい」ときに大活躍します。",
+        desc: "HEAD を戻し、ステージングだけ解除。書いたコードは Working Tree に残るので、「1つのコミットを2つに分割して add し直したい」ときに向く",
         colors: [C.head, C.warn, C.ok]
       },
       hard: {
@@ -967,7 +967,7 @@
         staging: "c2 の状態へ完全上書き",
         working: "c3 の変更・未保存差分を破棄",
         pushSafe: "× 破壊的操作・push前は要注意",
-        desc: "3つすべてを c2 の時点へ強制リセットします。未コミットの変更は復元できないため実行前に必ず git status を確認しましょう（コミット済みなら reflog で救出可能）。",
+        desc: "3つすべてを c2 の時点へ強制リセット。未コミットの変更は復元できないため実行前に必ず git status を確認（コミット済みなら reflog で救出可能）",
         colors: [C.danger, C.danger, C.danger]
       },
       revert: {
@@ -976,7 +976,7 @@
         staging: "クリーン",
         working: "c3 の変更だけが打ち消された状態",
         pushSafe: "◎ push済み共有ブランチで安全！",
-        desc: "c3 を消さずに「c3 を打ち消す逆パッチの新コミット (!c3)」を先頭に積みます。履歴が壊れないため、チーム全員が使う main や本番リリース後の切り戻しでは必ず revert を使います。",
+        desc: "c3 を消さずに「c3 を打ち消す逆パッチの新コミット (!c3)」を先頭に積む。履歴が壊れないため、チーム全員が使う main や本番リリース後の切り戻しでは必ず revert を使う",
         colors: [C.ok, C.ok, C.ok]
       }
     };
@@ -1048,15 +1048,15 @@
           <div class="conflict-line conflict-incoming">  return Math.round(price * discount);</div>
           <div class="conflict-line conflict-incoming">&gt;&gt;&gt;&gt;&gt;&gt;&gt; feat/member-discount</div>
           <div class="conflict-line">}</div>`;
-        if (confStatusEl) confStatusEl.textContent = "コンフリクト発生中：同じ行を main（税計算追加）と feat（会員割引追加）の両方が編集しました。採用方針を選んでマーカーを解消しましょう。";
-        if (confNextEl) confNextEl.textContent = "# まだコミットできません — 先にコンフリクトを解消してください";
+        if (confStatusEl) confStatusEl.textContent = "コンフリクト発生中：同じ行を main（税計算追加）と feat（会員割引追加）の両方が編集した。採用方針を選んでマーカーを解消";
+        if (confNextEl) confNextEl.textContent = "# まだコミットできません — 先にコンフリクトを解消";
       } else if (choice === "head") {
         confCodeEl.innerHTML = `
           <div class="conflict-line">function calcTotal(price, isMember) {</div>
           <div class="conflict-line conflict-resolved">  const tax = Math.round(price * 1.1);</div>
           <div class="conflict-line conflict-resolved">  return tax;</div>
           <div class="conflict-line">}</div>`;
-        if (confStatusEl) confStatusEl.textContent = "HEAD（main側）を採用しました。注意：会員割引ロジックが失われるため、本当に意図通りか必ずテストで確認しましょう。";
+        if (confStatusEl) confStatusEl.textContent = "HEAD（main側）を採用。注意：会員割引ロジックが失われるため、意図通りか必ずテストで確認";
         if (confNextEl) confNextEl.textContent = "$ git add src/pricing.js && git commit";
       } else if (choice === "incoming") {
         confCodeEl.innerHTML = `
@@ -1064,7 +1064,7 @@
           <div class="conflict-line conflict-resolved">  const discount = isMember ? 0.9 : 1.0;</div>
           <div class="conflict-line conflict-resolved">  return Math.round(price * discount);</div>
           <div class="conflict-line">}</div>`;
-        if (confStatusEl) confStatusEl.textContent = "Incoming（feat側）を採用しました。注意：mainで追加された消費税10%の計算が消えるため要注意です。";
+        if (confStatusEl) confStatusEl.textContent = "Incoming（feat側）を採用。注意：mainで追加された消費税10%の計算が消えるため要注意";
         if (confNextEl) confNextEl.textContent = "$ git add src/pricing.js && git commit";
       } else if (choice === "both") {
         confCodeEl.innerHTML = `
@@ -1073,7 +1073,7 @@
           <div class="conflict-line conflict-resolved">  const discounted = price * discount;</div>
           <div class="conflict-line conflict-resolved">  return Math.round(discounted * 1.1);</div>
           <div class="conflict-line">}</div>`;
-        if (confStatusEl) confStatusEl.textContent = "ベスト解決！mainの税計算とfeatの会員割引の両方の意図を汲み取って統合し、<<< === >>> マーカーを完全に削除しました。";
+        if (confStatusEl) confStatusEl.textContent = "最適解。mainの税計算とfeatの会員割引の両方を統合し、<<< === >>> マーカーを削除";
         if (confNextEl) confNextEl.textContent = "$ npm test && git add src/pricing.js && git commit";
       }
       document.querySelectorAll("[data-conflict-pick]").forEach((b) => {

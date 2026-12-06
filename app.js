@@ -51,7 +51,7 @@
       document.execCommand("copy");
       showToast(label || "コピーしました");
     } catch (_) {
-      showToast("コピーに失敗しました");
+      showToast("コピーに失敗");
     }
     document.body.removeChild(ta);
   }
@@ -161,7 +161,7 @@
       }
 
       if (!filtered.length) {
-        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:36px; color:var(--ink-muted);">該当するコマンドが見つかりませんでした。別のキーワード（例: rebase, reset, stash）でお試しください。</div>`;
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:36px; color:var(--ink-muted);">該当するコマンドがない。別のキーワード（例: rebase, reset, stash）を試す</div>`;
         return;
       }
 
@@ -254,7 +254,7 @@
 
     const copyBtn = document.getElementById("cmd-modal-copy");
     if (copyBtn) {
-      copyBtn.addEventListener("click", () => copyText(item.examples, `${item.cmd} のコマンド例をコピーしました`));
+      copyBtn.addEventListener("click", () => copyText(item.examples, `${item.cmd} のコマンド例をコピーした`));
     }
   }
 
@@ -475,7 +475,7 @@
             <p class="mono" style="color:var(--accent-main); font-weight:700; margin:0 0 6px;">RESULT</p>
             <h3 style="margin:0 0 10px; font-family:var(--font-display); font-size:1.65rem;">${score} / ${pool.length} 問正解（正答率 ${rate}%）</h3>
             <p style="color:var(--ink-secondary); max-width:48ch; margin:0 auto 20px;">
-              ${rate >= 85 ? "素晴らしい理解度です！チーム開発のGit操作もPRレビューも自信を持って進められます。" : "間違えた問題の解説を上のシミュレーターでもう一度動かしてみると、仕組みが一気に定着します。"}
+              ${rate >= 85 ? "高得点。チーム開発のGit操作もPRレビューも問題なく進められる" : "間違えた問題の解説を上のシミュレーターでもう一度動かすと、仕組みが定着する"}
             </p>
             <button type="button" class="btn btn-primary btn-sm" id="quiz-retry-btn">もう一度挑戦する</button>
           </div>`;
