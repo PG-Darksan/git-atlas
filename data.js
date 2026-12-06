@@ -553,7 +553,7 @@ window.GIT_ATLAS_DATA = {
     {
       num: "07",
       title: "レビューコメントは「コードをより良くする共同作業」と捉える",
-      desc: "指摘は作成者への批判ではなく品質への投資。指摘する側も「必須の修正(must)」か「好みの提案(nit)」かを明示する（Conventional Comments）と、受け取る側が判断しやすい",
+      desc: "指摘は作成者への批判ではなく品質への投資。指摘する側も「必須の修正(issue (blocking))」か「好みの指摘(nitpick)」かを明示する（Conventional Comments）と、受け取る側が判断しやすい",
       bad: "「ここ汚いので直して」と曖昧に指摘し、作成者も反発または意図不明のまま修正する",
       good: "「[suggestion] ここで早期リターンするとネストが減って読みやすくなりそう（例付き）」と理由・温度感を明確に伝える"
     },
@@ -654,9 +654,9 @@ window.GIT_ATLAS_DATA = {
   ],
 
   reviewPrefixes: [
-    { prefix: "must:", tone: "必須修正", desc: "バグ・セキュリティ問題・設計破綻など、マージ前に必ず直してほしい指摘" },
+    { prefix: "issue (blocking):", tone: "必須修正", desc: "バグ・セキュリティ問題・設計破綻など、マージ前に必ず直してほしい指摘" },
     { prefix: "suggestion:", tone: "改善提案", desc: "より良い書き方や可読性向上のアイデア。採用は作成者と相談" },
-    { prefix: "nit:", tone: "軽微（任意）", desc: "タイポや命名の好みなど小さな指摘。これ単体ではブロックしない" },
+    { prefix: "nitpick:", tone: "軽微（任意）", desc: "タイポや命名の好みなど小さな指摘。これ単体ではブロックしない。nit: と略すことも多い" },
     { prefix: "question:", tone: "意図の確認", desc: "なぜこの実装にしたかの純粋な質問。背景を知りたいときに使う" },
     { prefix: "praise:", tone: "称賛", desc: "良い設計や丁寧なテストを積極的に褒めるチームの文化が良くなる" }
   ],
@@ -911,7 +911,7 @@ window.GIT_ATLAS_DATA = {
         "自動フォーマッターに無視させるための構文"
       ],
       answer: 1,
-      explain: "Conventional Comments では must（必須）/ suggestion（提案）/ nit（軽微・任意）/ question（質問）のように接頭辞で重要度を示すことで、誤解や不要な手戻りを防ぐ"
+      explain: "Conventional Comments では issue（問題。blocking を付けると必須）/ suggestion（提案）/ nitpick（軽微・任意。nit と略す）/ question（質問）のようなラベルで重要度を示し、誤解や不要な手戻りを防ぐ"
     },
     {
       cat: "pr",
