@@ -2,7 +2,7 @@
 
 Gitコマンドの仕組みをインタラクティブなSVGコミットグラフと4領域データフローシミュレーターで可視化解説し、チーム開発で信頼される **Pull Request (PR) 作成の原則** まで体系的に学べる静的Webサイトです。
 
-- **公開URL (GitHub Pages)**: https://pg-darksan.github.io/git-atlas/
+- **公開URL (GitHub Pages)**: https://git-atlas.hisator-notebook.com/
 
 ## 主なコンテンツ・機能
 
